@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-192837-2A67-GeneralizedPauliChannelIntegrationLimits",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine explicit nested integration limits for the completely positive generalized Pauli channels for every admissible pair of dimension and basis count. In the eigenvalue coordinates of the paper, write $S(\\lambda)=\\sum_{i=1}^m w_i\\lambda_i$. Complete positivity for the trace-preserving maps is equivalent to\n$$-\\frac{1}{d-1}\\le S(\\lambda)\\le 1+d\\min_{1\\le i\\le m}\\lambda_i.$$\n\nFor each permutation $\\pi$ of the coordinate labels, put $x_i=\\lambda_{\\pi(i)}$ and work on the part of the region with $x_1\\le\\cdots\\le x_m$. Give a uniform construction of the bounds for each step $k$. After fixing any feasible earlier coordinates $x_1,\\ldots,x_{k-1}$, the values of $x_k$ that extend to a point of this ordered region must be exactly the closed interval whose lower endpoint is the maximum of a finite nonempty list of affine functions of those earlier coordinates, and whose upper endpoint is the minimum of another such list. Here feasible means that some choice of the remaining coordinates satisfies the displayed condition and the specified order. At the first step the bounds are constants.",
+          "title": "Integration limits for generalized Pauli channels with any number of mutually unbiased bases",
+          "value": "Uniform limits in eigenvalue coordinates allow successive integration for channels constructed from any admissible number of mutually unbiased bases."
+        },
+        "zh": {
+          "statement": "对每一组允许的维数和基的数量，求完全正的广义泡利通道的显式逐次积分限。沿用原文的本征值坐标，记 $S(\\lambda)=\\sum_{i=1}^m w_i\\lambda_i$。在这些保迹映射中，完全正性等价于\n$$-\\frac{1}{d-1}\\le S(\\lambda)\\le 1+d\\min_{1\\le i\\le m}\\lambda_i.$$\n\n对坐标标签的每一个排列 $\\pi$，令 $x_i=\\lambda_{\\pi(i)}$，考虑区域中满足 $x_1\\le\\cdots\\le x_m$ 的部分。给出适用于每一步 $k$ 的统一构造。固定任意可行的前序坐标 $x_1,\\ldots,x_{k-1}$ 后，恰能补全为这一有序区域内一点的 $x_k$ 取值应构成一个闭区间。下端点取一列非空且有限的前序坐标仿射函数的最大值，上端点取另一列此类函数的最小值。前序坐标可行指存在满足上述不等式和指定次序的其余坐标。第一步的上下限均为常数。",
+          "title": "任意数量相互无偏基所构造的广义泡利通道的积分限",
+          "value": "给出统一的本征值坐标积分限后，可对任意允许数量的相互无偏基所构造的通道逐次积分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Katarzyna Siudzińska"
+        ],
+        "locator": "Page five, final paragraph of Section Five, first open question. The integration limits in Appendices A and C illustrate the requested description.",
+        "path": "README.md",
+        "prior_credit": "Siudzińska gives the complete positivity criterion and works out integration limits for special cases in Appendices A and C.",
+        "revision": "05d95a63d0435c97524ac07e9f4a2d8c468114d0",
+        "sha256": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414"
+      },
+      "state": "preparing",
+      "target_digest": "d2f729da7cf7bfc4b995680ef6c716170db7525bba17c1c1f46d602d6d28a315"
+    }
+  }
 }
