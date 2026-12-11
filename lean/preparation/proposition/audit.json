@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two and both the minimum and maximum basis counts satisfy the stated numerical bounds.",
+      "clause": "admissible-parameters",
+      "conclusion": "For each admissible pair with an existing basis family, the subsequent integration limit conclusion is required.",
+      "definitions": "Natural numbers restricted by the three inequalities describe the same integer pairs as the manuscript.",
+      "dependencies": "These comparisons use natural number arithmetic. The dimension lower bound also ensures a positive real denominator in the channel condition.",
+      "hypotheses": "The dimension is at least two and the basis count ranges from one through the dimension plus one, inclusive.",
+      "nonvacuity": "A single standard orthonormal basis meets the basis requirement in every admissible dimension.",
+      "quantifiers": "The target ranges over each natural dimension and basis count in the admissible range before choosing any coordinate order.",
+      "scope_and_credit": "Sections Two and Four of Siudzińska’s paper supply the admissible parameter range for the question posed in the Conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At basis count one, the distinct-bases condition is vacuous and orthonormality still holds for the single family.",
+      "clause": "mutually-unbiased-bases",
+      "conclusion": "The existence premise activates the region claim, whose coordinates depend only on dimension and basis count.",
+      "definitions": "The overlap is the sum of conjugated first-vector entries times second-vector entries. Its squared complex norm is the squared modulus in the paper.",
+      "dependencies": "The Lean fragment uses finite complex coordinate spaces, complex conjugation through star, a finite sum and squared norm.",
+      "hypotheses": "Within each basis the Gram entries are one on the diagonal and zero off it. A dimension-sized orthonormal family in the given space is a basis.",
+      "nonvacuity": "The ordinary coordinate basis supplies a family of size one. The universal claim therefore has instances in every dimension under consideration.",
+      "quantifiers": "Existence of one family is a premise for the pair of parameters. Distinct basis labels and both vector labels are quantified universally.",
+      "scope_and_credit": "Siudzińska states mutual unbiasedness for orthonormal bases in Equation Two. The target assumes existence for the chosen pair of parameters.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One below the maximum the extra coordinate remains with unit weight. At the maximum the redundant coordinate and its constraint are removed.",
+      "clause": "coordinate-count-and-weights",
+      "conclusion": "Basis coordinates have unit weight. At the maximum every coordinate belongs to a basis label and the weighted sum is unweighted.",
+      "definitions": "Below the maximum there is one extra coordinate after the basis coordinates. Its weight is dimension plus one less the basis count.",
+      "dependencies": "The zero-based label test picks exactly the basis coordinates, and real casts preserve the integer weights.",
+      "hypotheses": "The basis-count bound leaves exactly the strict and maximal branches. A strict count makes the added weight positive.",
+      "nonvacuity": "The coordinate set is nonempty in both branches, and the formula defines a positive weight on each of its labels.",
+      "quantifiers": "The coordinate count and the entire weight function are fixed for the parameter pair before permuting the coordinate labels.",
+      "scope_and_credit": "Equation Ten gives the weighted expression for a nonmaximal count. Equation Fourteen and Equation A One use the independent coordinates at the maximum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bounds are weak inequalities on both sides, so exact equalities remain in the complete positivity region.",
+      "clause": "complete-positivity-region",
+      "conclusion": "For a nonempty finite coordinate set, the upper comparison against the minimum is equivalent to the family of upper comparisons against each coordinate.",
+      "definitions": "The finite sum in Lean uses the weight of each original label at its new position, so it evaluates the displayed weighted sum in permuted coordinates.",
+      "dependencies": "The dimension is positive, which preserves the direction when converting the minimum condition to coordinate-wise upper bounds.",
+      "hypotheses": "The model uses the eigenvalues of trace-preserving generalized Pauli maps, with admissibility and weights fixed as in the preceding clauses.",
+      "nonvacuity": "The zero tuple is ordered and its weighted sum lies above the negative lower bound and below the upper bound of one.",
+      "quantifiers": "Each real coordinate tuple is tested against a weighted lower bound and all coordinate-wise upper bounds.",
+      "scope_and_credit": "Equation Ten and Equation A One give this complete positivity criterion. It defines the region whose integration limits the Conclusions ask to characterize.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal coordinates satisfy the order and can belong to more than one region. The specification keeps these boundary points.",
+      "clause": "coordinate-order",
+      "conclusion": "The region for each order is the complete positivity region restricted to that order after relabelling.",
+      "definitions": "The permutation maps a sorted position to the original label. A monotone finite real tuple is the nondecreasing sequence required by the manuscript.",
+      "dependencies": "The permutation is a bijection, and the order on the finite index set makes monotonicity equivalent to the displayed weak order.",
+      "hypotheses": "The ordered tuple still satisfies the weighted criterion, with the original weights moved along with their labels.",
+      "nonvacuity": "The zero tuple witnesses a point in every order, independently of where the additional weight is placed.",
+      "quantifiers": "Every permutation of the finite coordinate labels has its own ordered region and its own ensuing integration limits.",
+      "scope_and_credit": "Section Four uses sorting in the unit-weight case and separates the added eigenvalue by position for three bases. This target treats every order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first step the coefficient domain is empty, which makes every affine entry constant.",
+      "clause": "uniform-affine-lists",
+      "conclusion": "There is one choice of affine forms for all feasible earlier coordinates at a given step, so the expressions give uniform limits.",
+      "definitions": "Each list entry is a real constant and one real coefficient per earlier coordinate. These data describe the requested affine functions.",
+      "dependencies": "The tuple index counts the coordinates strictly before the step. The two finite lists supply the candidates for an ordinary maximum and minimum.",
+      "hypotheses": "Each step has a finite list for each endpoint, and both lists must be nonempty.",
+      "nonvacuity": "Requiring both lists to be nonempty ensures they define actual finite real endpoints for each feasible prefix.",
+      "quantifiers": "For a fixed dimension, basis count and permutation, both families of lists are chosen before any step or earlier real coordinates are supplied.",
+      "scope_and_credit": "The endpoint format is the formalization of the requested successive integration limits. Appendices A through C give the paper’s special-case models.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included, a singleton interval is permitted, and the final step tests completion with no trailing coordinate left to choose.",
+      "clause": "feasible-prefix-and-exact-interval",
+      "conclusion": "The equivalence says a value has a completion exactly when it meets all lower and upper affine comparisons. Those comparisons give the closed interval between the maximum lower form and minimum upper form.",
+      "definitions": "A completion is a real tuple in the ordered channel region whose restrictions to the earlier positions equal the prescribed coordinates.",
+      "dependencies": "Finite nonempty sets of real evaluations have a maximum and a minimum. An empty prefix at the first step makes the affine sums zero.",
+      "hypotheses": "Feasibility uses existence of a complete ordered tuple under the same parameter pair and permutation.",
+      "nonvacuity": "Any witness to prefix feasibility supplies at least one value of the current coordinate, so the equivalence requires nonempty intervals for such prefixes.",
+      "quantifiers": "At each step the theorem applies to every earlier tuple admitting a completion and then to every real value of the next coordinate.",
+      "scope_and_credit": "The two directions express exact integration limits for the full completely positive region in Siudzińska’s first concluding question. Separate questions concern volumes and other channel classes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3b64c69ff0ee7a2e339b1d8f38c4eb4661f36f9a63fab9b4350acfb124b63e21",
+  "repository": "lean4human/L4H-20261211-192837-2A67-GeneralizedPauliChannelIntegrationLimits",
+  "reviewer_operation": "site-review-vBt_ftcjfAz57EmR4Xo9GiU3k-9c6ovRBwwkuEXDLkw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first question in the final paragraph on page five supplies the all-basis-count scope. Equation Two supplies the basis premise, Equations Three, Four, Nine and Ten give the channel coordinates and complete positivity criterion, and Equation Fourteen and Appendix A give the independent coordinates at maximal count. Section Four and Appendices A through C specify successive integration limits in ordered special cases. The frozen target extends that description to every order and every feasible prefix in the completely positive region. The two directions of the interval equivalence cover both necessary bounds and sufficiency for completion.",
+  "source_digest": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414",
+  "target_id": "proposition"
+}
