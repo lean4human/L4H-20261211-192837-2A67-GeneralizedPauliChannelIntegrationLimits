@@ -24,6 +24,30 @@
           "value": "给出统一的本征值坐标积分限后，可对任意允许数量的相互无偏基所构造的通道逐次积分。"
         }
       },
+      "review": {
+        "boundary_cases": "The single-basis case and the maximal basis count are included. The coordinate regimes preserve the special unit-weight case one below the maximum. Weak inequalities admit ties and endpoints, and the first-step limits are constants.",
+        "correspondence": {
+          "conclusion": "For every order and step, the formal target asks for finite nonempty lists specifying the exact next-coordinate interval after each feasible prefix.",
+          "correspondence": "An upper bound involving the minimum eigenvalue is equivalent to all the coordinate-wise upper bounds. Evaluating all affine lower and upper forms is equivalent to comparing with their respective extrema.",
+          "definitions": "The eigenvalue region comes from Equation Ten and the independent-coordinate condition in Equation A One. The ordered regions use the original weight at each permuted position.",
+          "hypotheses": "The dimension is at least two. The basis count is between one and the dimension plus one, and a family with that many mutually unbiased orthonormal bases is assumed to exist.",
+          "reviewer": "site-review-vBt_ftcjfAz57EmR4Xo9GiU3k-9c6ovRBwwkuEXDLkw",
+          "scope": "The target formalizes the completely positive channel region in the first concluding question. Appendices A through C illustrate ordered successive limits for special cases. The paper separately asks for volume formulas and tighter conditions for other regions.",
+          "source_statement": "The first question in the final paragraph of Section Five asks for integration regions of generalized Pauli channels built from any number of mutually unbiased bases."
+        },
+        "dependencies": "The mathematical region uses the paper’s mutual unbiasedness and complete positivity criteria. The Lean encoding uses finite sums, permutations, real order, lists and complex squared norm from Mathlib.",
+        "domains": "Dimension and basis count are natural numbers in the stated range. The bases have complex coordinates and the eigenvalues, affine coefficients and interval bounds are real.",
+        "evidence": {
+          "audit_sha256": "ebae6384a63af489a9510fdd6697dee66f264d367c7df73b06403e8ee3094931",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3b64c69ff0ee7a2e339b1d8f38c4eb4661f36f9a63fab9b4350acfb124b63e21"
+        },
+        "nonvacuity": "A standard orthonormal basis supplies the basis premise for count one. In every admissible order the zero tuple satisfies complete positivity and the ordering, so feasible prefixes exist.",
+        "preparer": "site-publication-05d95a63d0435c97524ac07e9f4a2d8c468114d0",
+        "reviewer": "site-review-vBt_ftcjfAz57EmR4Xo9GiU3k-9c6ovRBwwkuEXDLkw",
+        "source_sha256": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414",
+        "target_digest": "d2f729da7cf7bfc4b995680ef6c716170db7525bba17c1c1f46d602d6d28a315"
+      },
       "source": {
         "authors": [
           "Katarzyna Siudzińska"
@@ -34,7 +58,7 @@
         "revision": "05d95a63d0435c97524ac07e9f4a2d8c468114d0",
         "sha256": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d2f729da7cf7bfc4b995680ef6c716170db7525bba17c1c1f46d602d6d28a315"
     }
   }
