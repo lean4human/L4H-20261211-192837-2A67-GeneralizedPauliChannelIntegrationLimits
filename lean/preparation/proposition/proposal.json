@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 2$ and $1\\le N\\le d+1$ be integers.",
+      "id": "admissible-parameters",
+      "lean_fragment": "  ∀ (d N : ℕ), 2 ≤ d → 1 ≤ N → N ≤ d + 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume that $\\mathbb C^d$ admits $N$ mutually unbiased orthonormal bases. For any two distinct bases, every squared modulus of an inner product between a vector from the first and a vector from the second is $1/d$.",
+      "id": "mutually-unbiased-bases",
+      "lean_fragment": "    let overlap : (Fin d → ℂ) → (Fin d → ℂ) → ℂ :=\n      fun u v => Finset.sum Finset.univ (fun j : Fin d => star (u j) * v j)\n    (∃ bases : Fin N → Fin d → Fin d → ℂ,\n      (∀ (a : Fin N) (i j : Fin d),\n        overlap (bases a i) (bases a j) = (if i = j then 1 else 0)) ∧\n      (∀ (a b : Fin N), a ≠ b → ∀ i j : Fin d,\n        Complex.normSq (overlap (bases a i) (bases b j)) = 1 / (d : ℝ))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N<d+1$ there are $m=N+1$ eigenvalue coordinates, with weights $w_i=1$ for $1\\le i\\le N$ and $w_{N+1}=d+1-N$. For $N=d+1$ use only the $m=d+1$ independent coordinates, each with weight $1$.",
+      "id": "coordinate-count-and-weights",
+      "lean_fragment": "    let m := if N = d + 1 then N else N + 1\n    let weight : Fin m → ℝ :=\n      fun i => if i.val < N then 1 else (d : ℝ) + 1 - (N : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the eigenvalue coordinates of the paper, write $S(\\lambda)=\\sum_{i=1}^m w_i\\lambda_i$. Complete positivity for the trace-preserving maps is equivalent to\n$$-\\frac{1}{d-1}\\le S(\\lambda)\\le 1+d\\min_{1\\le i\\le m}\\lambda_i.$$",
+      "id": "complete-positivity-region",
+      "lean_fragment": "        let weightedSum := Finset.sum Finset.univ (fun i : Fin m => weight (order i) * x i)\n        (-1 : ℝ) / ((d : ℝ) - 1) ≤ weightedSum ∧\n          (∀ i : Fin m, weightedSum ≤ 1 + (d : ℝ) * x i) ∧ Monotone x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each permutation $\\pi$ of the coordinate labels, put $x_i=\\lambda_{\\pi(i)}$ and work on the part of the region with $x_1\\le\\cdots\\le x_m$.",
+      "id": "coordinate-order",
+      "lean_fragment": "    ∀ order : Equiv.Perm (Fin m),\n      let orderedChannel : (Fin m → ℝ) → Prop := fun x =>\n        let weightedSum := Finset.sum Finset.univ (fun i : Fin m => weight (order i) * x i)\n        (-1 : ℝ) / ((d : ℝ) - 1) ≤ weightedSum ∧\n          (∀ i : Fin m, weightedSum ≤ 1 + (d : ℝ) * x i) ∧ Monotone x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a uniform construction of the bounds for each step $k$. After fixing any feasible earlier coordinates $x_1,\\ldots,x_{k-1}$, the values of $x_k$ that extend to a point of this ordered region must be exactly the closed interval whose lower endpoint is the maximum of a finite nonempty list of affine functions of those earlier coordinates, and whose upper endpoint is the minimum of another such list.",
+      "id": "uniform-affine-lists",
+      "lean_fragment": "      ∃ lower upper : (k : Fin m) → List (ℝ × (Fin k.val → ℝ)),\n        (∀ k : Fin m, lower k ≠ [] ∧ upper k ≠ []) ∧\n        ∀ (k : Fin m) (earlier : Fin k.val → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "After fixing any feasible earlier coordinates $x_1,\\ldots,x_{k-1}$, the values of $x_k$ that extend to a point of this ordered region must be exactly the closed interval whose lower endpoint is the maximum of a finite nonempty list of affine functions of those earlier coordinates, and whose upper endpoint is the minimum of another such list. Here feasible means that some choice of the remaining coordinates satisfies the displayed condition and the specified order. At the first step the bounds are constants.",
+      "id": "feasible-prefix-and-exact-interval",
+      "lean_fragment": "        ∀ (k : Fin m) (earlier : Fin k.val → ℝ),\n          let extendsEarlier : (Fin m → ℝ) → Prop := fun x =>\n            ∀ j : Fin k.val, x ⟨j.val, lt_trans j.isLt k.isLt⟩ = earlier j\n          (∃ x : Fin m → ℝ, orderedChannel x ∧ extendsEarlier x) →\n          ∀ z : ℝ,\n            (∃ x : Fin m → ℝ, orderedChannel x ∧ extendsEarlier x ∧ x k = z) ↔\n              (∀ bound : ℝ × (Fin k.val → ℝ), bound ∈ lower k →\n                bound.1 + Finset.sum Finset.univ\n                  (fun j : Fin k.val => bound.2 j * earlier j) ≤ z) ∧\n              (∀ bound : ℝ × (Fin k.val → ℝ), bound ∈ upper k →\n                z ≤ bound.1 + Finset.sum Finset.univ\n                  (fun j : Fin k.val => bound.2 j * earlier j))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05d95a63d0435c97524ac07e9f4a2d8c468114d0",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for a common description of the limits in each coordinate order. At every step, a feasible choice of the earlier coordinates must yield precisely the closed interval bounded by the largest lower affine value and the smallest upper affine value.",
+      "credit": "Katarzyna Siudzińska posed the integration-region question in the Conclusions of Geometry of generalized Pauli channels. She gave the complete positivity criterion and worked out successive limits in special cases.",
+      "motivation": "Successive integration in eigenvalue coordinates can be used to compute Hilbert–Schmidt volumes of completely positive generalized Pauli channels once the integration limits are known for every admissible number of mutually unbiased bases.",
+      "statement": "Determine explicit nested integration limits for the completely positive generalized Pauli channels for every admissible pair of dimension and basis count. In the eigenvalue coordinates of the paper, write $S(\\lambda)=\\sum_{i=1}^m w_i\\lambda_i$. Complete positivity for the trace-preserving maps is equivalent to\n$$-\\frac{1}{d-1}\\le S(\\lambda)\\le 1+d\\min_{1\\le i\\le m}\\lambda_i.$$\n\nFor each permutation $\\pi$ of the coordinate labels, put $x_i=\\lambda_{\\pi(i)}$ and work on the part of the region with $x_1\\le\\cdots\\le x_m$. Give a uniform construction of the bounds for each step $k$. After fixing any feasible earlier coordinates $x_1,\\ldots,x_{k-1}$, the values of $x_k$ that extend to a point of this ordered region must be exactly the closed interval whose lower endpoint is the maximum of a finite nonempty list of affine functions of those earlier coordinates, and whose upper endpoint is the minimum of another such list. Here feasible means that some choice of the remaining coordinates satisfies the displayed condition and the specified order. At the first step the bounds are constants.",
+      "title": "Integration limits for generalized Pauli channels with any number of mutually unbiased bases"
+    },
+    "zh": {
+      "contribution": "目标要求给出适用于每种坐标次序的积分限。固定任意可行的前序坐标后，下一坐标的可行值恰为一个闭区间，其下端取有限个仿射值的最大值，上端取另一组有限个仿射值的最小值。",
+      "credit": "卡塔日娜·休津斯卡在《广义泡利通道的几何》的结论中提出积分区域问题，并给出了完全正性判据以及若干基数情形的逐次积分限。",
+      "motivation": "对任意允许数量的相互无偏基给出本征值坐标下的逐次积分限，便可用逐次积分研究完全正广义泡利通道的希尔伯特–施密特体积。",
+      "statement": "对每一组允许的维数和基的数量，求完全正的广义泡利通道的显式逐次积分限。沿用原文的本征值坐标，记 $S(\\lambda)=\\sum_{i=1}^m w_i\\lambda_i$。在这些保迹映射中，完全正性等价于\n$$-\\frac{1}{d-1}\\le S(\\lambda)\\le 1+d\\min_{1\\le i\\le m}\\lambda_i.$$\n\n对坐标标签的每一个排列 $\\pi$，令 $x_i=\\lambda_{\\pi(i)}$，考虑区域中满足 $x_1\\le\\cdots\\le x_m$ 的部分。给出适用于每一步 $k$ 的统一构造。固定任意可行的前序坐标 $x_1,\\ldots,x_{k-1}$ 后，恰能补全为这一有序区域内一点的 $x_k$ 取值应构成一个闭区间。下端点取一列非空且有限的前序坐标仿射函数的最大值，上端点取另一列此类函数的最小值。前序坐标可行指存在满足上述不等式和指定次序的其余坐标。第一步的上下限均为常数。",
+      "title": "任意数量相互无偏基所构造的广义泡利通道的积分限"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192837-2A67-GeneralizedPauliChannelIntegrationLimits",
+  "review_scope": {
+    "boundary_cases": "The single-basis case and the maximal basis count are included. The coordinate regimes preserve the special unit-weight case one below the maximum. Weak inequalities admit ties and endpoints, and the first-step limits are constants.",
+    "correspondence": {
+      "conclusion": "For every order and step, the formal target asks for finite nonempty lists specifying the exact next-coordinate interval after each feasible prefix.",
+      "correspondence": "An upper bound involving the minimum eigenvalue is equivalent to all the coordinate-wise upper bounds. Evaluating all affine lower and upper forms is equivalent to comparing with their respective extrema.",
+      "definitions": "The eigenvalue region comes from Equation Ten and the independent-coordinate condition in Equation A One. The ordered regions use the original weight at each permuted position.",
+      "hypotheses": "The dimension is at least two. The basis count is between one and the dimension plus one, and a family with that many mutually unbiased orthonormal bases is assumed to exist.",
+      "reviewer": "site-review-vBt_ftcjfAz57EmR4Xo9GiU3k-9c6ovRBwwkuEXDLkw",
+      "scope": "The target formalizes the completely positive channel region in the first concluding question. Appendices A through C illustrate ordered successive limits for special cases. The paper separately asks for volume formulas and tighter conditions for other regions.",
+      "source_statement": "The first question in the final paragraph of Section Five asks for integration regions of generalized Pauli channels built from any number of mutually unbiased bases."
+    },
+    "dependencies": "The mathematical region uses the paper’s mutual unbiasedness and complete positivity criteria. The Lean encoding uses finite sums, permutations, real order, lists and complex squared norm from Mathlib.",
+    "domains": "Dimension and basis count are natural numbers in the stated range. The bases have complex coordinates and the eigenvalues, affine coefficients and interval bounds are real.",
+    "nonvacuity": "A standard orthonormal basis supplies the basis premise for count one. In every admissible order the zero tuple satisfies complete positivity and the ordering, so feasible prefixes exist.",
+    "preparer": "site-publication-05d95a63d0435c97524ac07e9f4a2d8c468114d0",
+    "reviewer": "site-review-vBt_ftcjfAz57EmR4Xo9GiU3k-9c6ovRBwwkuEXDLkw",
+    "source_sha256": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414",
+    "target_digest": "d2f729da7cf7bfc4b995680ef6c716170db7525bba17c1c1f46d602d6d28a315"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Katarzyna Siudzińska"
+    ],
+    "locator": "Page five, final paragraph of Section Five, first open question. The integration limits in Appendices A and C illustrate the requested description.",
+    "path": "README.md",
+    "prior_credit": "Siudzińska gives the complete positivity criterion and works out integration limits for special cases in Appendices A and C.",
+    "revision": "05d95a63d0435c97524ac07e9f4a2d8c468114d0",
+    "sha256": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414"
+  },
+  "source_digest": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414",
+  "sources": {
+    "README.md": {
+      "sha256": "634f4dc96ad32b6a22a5c5c47087ea74381508103451718e190bdc2edd7c1414"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d N : ℕ), 2 ≤ d → 1 ≤ N → N ≤ d + 1 →\n    let overlap : (Fin d → ℂ) → (Fin d → ℂ) → ℂ :=\n      fun u v => Finset.sum Finset.univ (fun j : Fin d => star (u j) * v j)\n    (∃ bases : Fin N → Fin d → Fin d → ℂ,\n      (∀ (a : Fin N) (i j : Fin d),\n        overlap (bases a i) (bases a j) = (if i = j then 1 else 0)) ∧\n      (∀ (a b : Fin N), a ≠ b → ∀ i j : Fin d,\n        Complex.normSq (overlap (bases a i) (bases b j)) = 1 / (d : ℝ))) →\n    let m := if N = d + 1 then N else N + 1\n    let weight : Fin m → ℝ :=\n      fun i => if i.val < N then 1 else (d : ℝ) + 1 - (N : ℝ)\n    ∀ order : Equiv.Perm (Fin m),\n      let orderedChannel : (Fin m → ℝ) → Prop := fun x =>\n        let weightedSum := Finset.sum Finset.univ (fun i : Fin m => weight (order i) * x i)\n        (-1 : ℝ) / ((d : ℝ) - 1) ≤ weightedSum ∧\n          (∀ i : Fin m, weightedSum ≤ 1 + (d : ℝ) * x i) ∧ Monotone x\n      ∃ lower upper : (k : Fin m) → List (ℝ × (Fin k.val → ℝ)),\n        (∀ k : Fin m, lower k ≠ [] ∧ upper k ≠ []) ∧\n        ∀ (k : Fin m) (earlier : Fin k.val → ℝ),\n          let extendsEarlier : (Fin m → ℝ) → Prop := fun x =>\n            ∀ j : Fin k.val, x ⟨j.val, lt_trans j.isLt k.isLt⟩ = earlier j\n          (∃ x : Fin m → ℝ, orderedChannel x ∧ extendsEarlier x) →\n          ∀ z : ℝ,\n            (∃ x : Fin m → ℝ, orderedChannel x ∧ extendsEarlier x ∧ x k = z) ↔\n              (∀ bound : ℝ × (Fin k.val → ℝ), bound ∈ lower k →\n                bound.1 + Finset.sum Finset.univ\n                  (fun j : Fin k.val => bound.2 j * earlier j) ≤ z) ∧\n              (∀ bound : ℝ × (Fin k.val → ℝ), bound ∈ upper k →\n                z ≤ bound.1 + Finset.sum Finset.univ\n                  (fun j : Fin k.val => bound.2 j * earlier j))\n",
+    "state": "preparing",
+    "target_digest": "d2f729da7cf7bfc4b995680ef6c716170db7525bba17c1c1f46d602d6d28a315"
+  },
+  "target_id": "proposition"
+}
